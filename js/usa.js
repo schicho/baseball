@@ -20,9 +20,14 @@ async function drawTeamDots(mapGroup, projection, charges) {
     ]));
 
     const arcsLayer = mapGroup.append("g")
-        .attr("class", "charge-arcs")
         .attr("id", "charge-arcs-layer")
         .attr("pointer-events", "none");
+
+    const teamInfoLayer = mapGroup.append("g")
+        .attr("class", "team-info-layer")
+        .attr("id", "team-info-layer")
+        .attr("pointer-events", "none")
+        .attr("transform", `translate(10, 400)`);
 
     const dotg = mapGroup.append("g")
         .attr("class", "team-dots");
@@ -35,10 +40,12 @@ async function drawTeamDots(mapGroup, projection, charges) {
         .on("mouseover", function (event, team) {
             d3.select(this).select(".hover-group").attr("visibility", "visible");
             drawChargeArcs(team, charges, teamPositions);
+            drawTeamInfo(team, charges);
         })
         .on("mouseout", function (event, team) {
             d3.select(this).select(".hover-group").attr("visibility", "hidden");
             arcsLayer.selectAll("*").remove();
+            teamInfoLayer.selectAll("*").remove();
         });
 
     dotsg.append("circle")
@@ -54,32 +61,7 @@ async function drawTeamDots(mapGroup, projection, charges) {
         .attr("r", 5)
         .attr("fill", (team) => team.properties.color)
 
-    const hoverG = dotsg.append("g")
-        .attr("class", "hover-group")
-        .attr("transform", (team) => {
-            const position = projection(team.geometry.coordinates);
-            return position ? `translate(${position[0]}, ${position[1] - 20})` : null;
-        })
-        .attr("visibility", "hidden");
 
-
-    hoverG.append("rect")
-        .attr("class", "hover-rect")
-        .attr("x", (team) => -team.properties.team.length * 7)
-        .attr("y", -20)
-        .attr("width", (team) => team.properties.team.length * 7 * 2)
-        .attr("height", 27)
-        .attr("rx", 5)
-        .attr("ry", 5)
-        .attr("fill", "white")
-        .attr("stroke", "black")
-        .attr("stroke-width", 1);
-
-    hoverG.append("text")
-        .attr("class", "team-label")
-        .attr("text-anchor", "middle")
-        .attr("dominant-baseline", "upper")
-        .text((team) => team.properties.team)
 }
 
 export class USAMap {
@@ -181,5 +163,66 @@ function drawChargeArcs(team, charges, teamPositions) {
         .attr("stroke-width", (interaction) => widthScale(interaction.count))
         .attr("stroke", (interaction) => chargeIntensityToColor(interaction.intensity))
         .attr("fill", "none");
+}
+
+function drawTeamInfo(team, charges) {
+    const teamInfoLayer = d3.select("#team-info-layer");
+    teamInfoLayer.selectAll("*").remove();
+
+    const interactions = getTeamMoundCharges(team.properties.team, charges)
+        .filter((interaction) => interaction.count > 0);
+
+    teamInfoLayer.append("text")
+        .attr("x", 0)
+        .attr("y", 0)
+        .attr("class", "team-info")
+        .attr("font-weight", "bold")
+        .attr("font-size", "24px")
+        .text(`${team.properties.team}`);
+
+
+    const totalCharges = interactions.reduce((sum, interaction) => sum + interaction.count, 0);
+    const biggestRival = interactions.reduce((max, interaction) => interaction.count > max.count ? interaction : max, { count: 0 });
+    const toughestRival = interactions.reduce((max, interaction) => interaction.intensity > max.intensity ? interaction : max, { intensity: 0 });
+
+    const offsetX = 120;
+
+    teamInfoLayer.append("text")
+        .attr("x", 0)
+        .attr("y", 30)
+        .attr("class", "team-info")
+        .text(`Total Charges`);
+
+    teamInfoLayer.append("text")
+        .attr("x", offsetX)
+        .attr("y", 30)
+        .attr("class", "team-info")
+        .text(`${totalCharges}`);
+
+
+    teamInfoLayer.append("text")
+        .attr("x", 0)
+        .attr("y", 50)
+        .attr("class", "team-info")
+        .text(`Biggest Rival`);
+
+    teamInfoLayer.append("text")
+        .attr("x", offsetX)
+        .attr("y", 50)
+        .attr("class", "team-info")
+        .text(`${biggestRival.team} (${biggestRival.count} charges)`);
+
+
+    teamInfoLayer.append("text")
+        .attr("x", 0)
+        .attr("y", 70)
+        .attr("class", "team-info")
+        .text(`Toughest Rival`);
+
+    teamInfoLayer.append("text")
+        .attr("x", offsetX)
+        .attr("y", 70)
+        .attr("class", "team-info")
+        .text(`${toughestRival.team} (Intensity: ${toughestRival.intensity.toFixed(2)})`);
 }
 
