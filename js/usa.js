@@ -5,65 +5,6 @@ import { getTeamMoundCharges, loadData } from "./dataload.js";
 const USA_TOPOJSON_URL = "./data/usatopo_no_alaska_hawaii.json";
 const HOMECITIES_URL = "./data/homecities.json";
 
-
-async function drawTeamDots(mapGroup, projection, charges) {
-    const response = await fetch(HOMECITIES_URL);
-
-    if (!response.ok) {
-        throw new Error(`Could not load home cities (${response.status} ${response.statusText})`);
-    }
-
-    const homeCities = await response.json();
-    const teamPositions = new Map(homeCities.features.map((team) => [
-        team.properties.team,
-        projection(team.geometry.coordinates)
-    ]));
-
-    const arcsLayer = mapGroup.append("g")
-        .attr("id", "charge-arcs-layer")
-        .attr("pointer-events", "none");
-
-    const teamInfoLayer = mapGroup.append("g")
-        .attr("class", "team-info-layer")
-        .attr("id", "team-info-layer")
-        .attr("pointer-events", "none")
-        .attr("transform", `translate(10, 400)`);
-
-    const dotg = mapGroup.append("g")
-        .attr("class", "team-dots");
-
-    const dotsg = dotg.selectAll("g")
-        .data(homeCities.features)
-        .join("g")
-        .attr("class", "team-dot-group")
-        .attr("id", (team) => `team-dot-group-${team.properties.team.replace(/\s+/g, "-")}`)
-        .on("mouseover", function (event, team) {
-            d3.select(this).select(".hover-group").attr("visibility", "visible");
-            drawChargeArcs(team, charges, teamPositions);
-            drawTeamInfo(team, charges);
-        })
-        .on("mouseout", function (event, team) {
-            d3.select(this).select(".hover-group").attr("visibility", "hidden");
-            arcsLayer.selectAll("*").remove();
-            teamInfoLayer.selectAll("*").remove();
-        });
-
-    dotsg.append("circle")
-        .attr("class", "team-dot")
-        .attr("cx", (team) => {
-            const position = projection(team.geometry.coordinates);
-            return position ? position[0] : null;
-        })
-        .attr("cy", (team) => {
-            const position = projection(team.geometry.coordinates);
-            return position ? position[1] : null;
-        })
-        .attr("r", 5)
-        .attr("fill", (team) => team.properties.color)
-
-
-}
-
 export class USAMap {
 
     constructor(canvasWidth, canvasHeight, marginTop, marginRight, marginBottom, marginLeft) {
@@ -103,13 +44,71 @@ export class USAMap {
             .data(states.features)
             .join("path")
             .attr("class", "state-borders")
-            .attr("d", path)
-            .append("title")
-            .text((state) => state.properties.name);
+            .attr("d", path);
 
         const charges = await loadData();
         await drawTeamDots(mapG, projection, charges);
     }
+}
+
+async function drawTeamDots(mapGroup, projection, charges) {
+    const response = await fetch(HOMECITIES_URL);
+
+    if (!response.ok) {
+        throw new Error(`Could not load home cities (${response.status} ${response.statusText})`);
+    }
+
+    const homeCities = await response.json();
+    const teamPositions = new Map(homeCities.features.map((team) => [
+        team.properties.team,
+        projection(team.geometry.coordinates)
+    ]));
+
+    const arcsLayer = mapGroup.append("g")
+        .attr("id", "charge-arcs-layer")
+        .attr("pointer-events", "none");
+
+    const teamInfoLayer = mapGroup.append("g")
+        .attr("class", "team-info-layer")
+        .attr("id", "team-info-layer")
+        .attr("pointer-events", "none")
+        .attr("transform", `translate(10, 400)`);
+
+    const dotg = mapGroup.append("g")
+        .attr("class", "team-dots");
+
+    const dotSize = 5;
+
+    const dotsg = dotg.selectAll("g")
+        .data(homeCities.features)
+        .join("g")
+        .attr("class", "team-dot-group")
+        .attr("id", (team) => `team-dot-group-${team.properties.team.replace(/\s+/g, "-")}`)
+        .on("mouseover", function (event, team) {
+            d3.select(this).select(".hover-group").attr("visibility", "visible");
+            drawChargeArcs(team, charges, teamPositions);
+            drawTeamInfo(team, charges);
+        })
+        .on("mouseout", function (event, team) {
+            d3.select(this).select(".hover-group").attr("visibility", "hidden");
+            d3.selectAll(".team-dot").attr("r", dotSize); // reset radius
+            arcsLayer.selectAll("*").remove();
+            teamInfoLayer.selectAll("*").remove();
+        });
+
+    dotsg.append("circle")
+        .attr("id", (team) => `team-dot-${team.properties.team.replace(/\s+/g, "-")}`)
+        .attr("class", "team-dot")
+        .attr("cx", (team) => {
+            const position = projection(team.geometry.coordinates);
+            return position ? position[0] : null;
+        })
+        .attr("cy", (team) => {
+            const position = projection(team.geometry.coordinates);
+            return position ? position[1] : null;
+        })
+        .attr("r", dotSize)
+        .attr("fill", (team) => team.properties.color)
 }
 
 function chargeIntensityToColor(intensity) {
@@ -184,6 +183,10 @@ function drawTeamInfo(team, charges) {
     const totalCharges = interactions.reduce((sum, interaction) => sum + interaction.count, 0);
     const biggestRival = interactions.reduce((max, interaction) => interaction.count > max.count ? interaction : max, { count: 0 });
     const toughestRival = interactions.reduce((max, interaction) => interaction.intensity > max.intensity ? interaction : max, { intensity: 0 });
+
+    // Increase size of rival team dots on the map
+    d3.select(`#team-dot-${biggestRival.team.replace(/\s+/g, "-")}`).attr("r", 10);
+    d3.select(`#team-dot-${toughestRival.team.replace(/\s+/g, "-")}`).attr("r", 10);
 
     const offsetX = 120;
 
