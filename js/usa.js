@@ -29,6 +29,8 @@ async function drawTeamDots(mapGroup, projection) {
     const dotsg = dotg.selectAll("g")
         .data(homeCities.features)
         .join("g")
+        .attr("class", "team-dot-group")
+        .attr("id", (team) => `team-dot-group-${team.properties.team.replace(/\s+/g, "-")}`)
         .on("mouseover", function (event, team) {
             d3.select(this).select(".hover-group").attr("visibility", "visible");
         })
