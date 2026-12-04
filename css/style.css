@@ -84,13 +84,31 @@ body {
     stroke-width: 0.8px;
 }
 
-.team-label {
-    fill: #de0909;
-}
-
 .team-info-layer {
     fill: var(--poster-white-color);
     font-size: 16px;
+}
+
+.decade-chart-title,
+.decade-count,
+.decade-label {
+    fill: var(--poster-white-color);
+    font-family: 'FreeSans', sans-serif;
+}
+
+.decade-chart-title {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.decade-count,
+.decade-label {
+    font-size: 14px;
+}
+
+.decade-axis {
+    stroke: var(--poster-white-color);
+    stroke-width: 0.6px;
 }
 
 

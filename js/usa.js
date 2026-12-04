@@ -7,13 +7,11 @@ const HOMECITIES_URL = "./data/homecities.json";
 
 export class USAMap {
 
-    constructor(canvasWidth, canvasHeight, marginTop, marginRight, marginBottom, marginLeft) {
-        this.width = canvasWidth;
-        this.height = canvasHeight;
-        this.marginTop = marginTop;
-        this.marginRight = marginRight;
-        this.marginBottom = marginBottom;
-        this.marginLeft = marginLeft;
+    constructor(margins) {
+        this.width = margins.width;
+        this.height = margins.height;
+        this.marginRight = margins.right;
+        this.marginLeft = margins.left;
     }
 
     async render(svg) {
