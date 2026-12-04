@@ -27,16 +27,24 @@ function getTeamMoundCharges(team, charges) {
         }
 
         const intensity = (charge.A ?? 0) + (charge.B ?? 0);
-        const stats = opponents.get(opponent) ?? { team: opponent, count: 0, intensity: 0 };
+        const stats = opponents.get(opponent) ?? {
+            team: opponent, count: 0, intensity: 0, maxIntensity:
+                { team: opponent, intensity: 0, date: null }
+        };
+
         stats.count += 1;
         stats.intensity += intensity;
+        if (intensity > stats.maxIntensity.intensity) {
+            stats.maxIntensity = { team: opponent, intensity: intensity, date: charge.Date };
+        }
         opponents.set(opponent, stats);
     }
 
-    return Array.from(opponents.values(), ({ team: opponent, count, intensity }) => ({
+    return Array.from(opponents.values(), ({ team: opponent, count, intensity, maxIntensity }) => ({
         team: opponent,
         count,
-        intensity: intensity / count
+        intensity: intensity / count,
+        maxIntensity
     }));
 }
 

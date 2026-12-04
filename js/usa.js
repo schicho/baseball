@@ -182,11 +182,11 @@ function drawTeamInfo(team, charges) {
 
     const totalCharges = interactions.reduce((sum, interaction) => sum + interaction.count, 0);
     const biggestRival = interactions.reduce((max, interaction) => interaction.count > max.count ? interaction : max, { count: 0 });
-    const toughestRival = interactions.reduce((max, interaction) => interaction.intensity > max.intensity ? interaction : max, { intensity: 0 });
+    const roughestBrawl = interactions.reduce((max, interaction) => interaction.maxIntensity.intensity > max.maxIntensity.intensity ? interaction : max, { maxIntensity: { intensity: 0 } });
 
     // Increase size of rival team dots on the map
     d3.select(`#team-dot-${biggestRival.team.replace(/\s+/g, "-")}`).attr("r", 10);
-    d3.select(`#team-dot-${toughestRival.team.replace(/\s+/g, "-")}`).attr("r", 10);
+    d3.select(`#team-dot-${roughestBrawl.team.replace(/\s+/g, "-")}`).attr("r", 10);
 
     const offsetX = 120;
 
@@ -220,12 +220,12 @@ function drawTeamInfo(team, charges) {
         .attr("x", 0)
         .attr("y", 70)
         .attr("class", "team-info")
-        .text(`Toughest Rival`);
+        .text(`Roughest Brawl`);
 
     teamInfoLayer.append("text")
         .attr("x", offsetX)
         .attr("y", 70)
         .attr("class", "team-info")
-        .text(`${toughestRival.team} (Intensity: ${toughestRival.intensity.toFixed(2)})`);
+        .text(`${roughestBrawl.team} (${roughestBrawl.maxIntensity.date})`);
 }
 
