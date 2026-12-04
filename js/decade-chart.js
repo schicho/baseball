@@ -63,12 +63,38 @@ export class DecadeBarChart {
             .attr("y", ({ count }) => y(count))
             .attr("width", x.bandwidth())
             .attr("height", ({ count }) => plotHeight - y(count))
-            .attr("fill", ({ count }) => color(count));
+            .attr("fill", ({ count }) => color(count))
+            .on("mouseover", function (event, { decade, count }) {
+                //increase height of bar on hover
+                d3.select(this)
+                    .transition()
+                    .duration(100)
+                    .attr("y", y(count) - 4)
+                    .attr("height", plotHeight - y(count) + 4);
+
+                d3.select(`#decade-count-${decade}`)
+                    .transition()
+                    .duration(100)
+                    .attr("y", y(count) - 8);
+            })
+            .on("mouseout", function (event, { decade, count }) {
+                d3.select(this)
+                    .transition()
+                    .duration(100)
+                    .attr("y", y(count))
+                    .attr("height", plotHeight - y(count));
+
+                d3.select(`#decade-count-${decade}`)
+                    .transition()
+                    .duration(100)
+                    .attr("y", y(count) - 4);
+            });
 
         chartG.selectAll(".decade-count")
             .data(decades)
             .join("text")
             .attr("class", "decade-count")
+            .attr("id", ({ decade }) => `decade-count-${decade}`)
             .attr("x", ({ decade }) => x(decade) + x.bandwidth() / 2)
             .attr("y", ({ count }) => y(count) - 4)
             .attr("text-anchor", "middle")
