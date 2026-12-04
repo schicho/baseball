@@ -41,7 +41,7 @@ export class USAMap {
         lineg.selectAll("path")
             .data(states.features)
             .join("path")
-            .attr("class", "state-borders")
+            .attr("class", "usa-state-borders")
             .attr("d", path);
 
         const charges = await loadData();
@@ -64,12 +64,11 @@ async function drawTeamDots(mapGroup, projection, charges) {
 
     const arcsLayer = mapGroup.append("g")
         .attr("id", "charge-arcs-layer")
-        .attr("pointer-events", "none");
+        .attr("class", "charge-arcs-layer");
 
     const teamInfoLayer = mapGroup.append("g")
         .attr("class", "team-info-layer")
         .attr("id", "team-info-layer")
-        .attr("pointer-events", "none")
         .attr("transform", `translate(10, 400)`);
 
     const dotg = mapGroup.append("g")
@@ -158,8 +157,7 @@ function drawChargeArcs(team, charges, teamPositions) {
             teamPositions.get(interaction.team)
         ))
         .attr("stroke-width", (interaction) => widthScale(interaction.count))
-        .attr("stroke", (interaction) => chargeIntensityToColor(interaction.intensity))
-        .attr("fill", "none");
+        .attr("stroke", (interaction) => chargeIntensityToColor(interaction.intensity));
 }
 
 function drawTeamInfo(team, charges) {
@@ -172,9 +170,7 @@ function drawTeamInfo(team, charges) {
     teamInfoLayer.append("text")
         .attr("x", 0)
         .attr("y", 0)
-        .attr("class", "team-info")
-        .attr("font-weight", "bold")
-        .attr("font-size", "24px")
+        .attr("class", "team-info team-info-title")
         .text(`${team.properties.team}`);
 
 
@@ -226,4 +222,3 @@ function drawTeamInfo(team, charges) {
         .attr("class", "team-info")
         .text(`${roughestBrawl.team} (${roughestBrawl.maxIntensity.date})`);
 }
-

@@ -62,31 +62,39 @@ body {
     fill: var(--poster-background-color);
 }
 
-.state {
-    fill: none;
-    fill-opacity: 0.25;
-    stroke: none;
-}
-
-.state-borders {
+.usa-map .usa-state-borders {
     fill: none;
     stroke: var(--poster-white-color);
     stroke-linejoin: round;
     stroke-width: 0.8px;
 }
 
-.team-dot-group {
+.usa-map .team-dot-group {
     cursor: pointer;
 }
 
-.team-dot {
+.usa-map .team-dot {
     stroke: var(--poster-white-color);
     stroke-width: 0.8px;
 }
 
-.team-info-layer {
+.usa-map .charge-arcs-layer,
+.usa-map .team-info-layer {
+    pointer-events: none;
+}
+
+.usa-map .charge-arc {
+    fill: none;
+}
+
+.usa-map .team-info-layer {
     fill: var(--poster-white-color);
     font-size: 16px;
+}
+
+.usa-map .team-info-title {
+    font-size: 24px;
+    font-weight: bold;
 }
 
 .decade-chart-title,
