@@ -44,7 +44,9 @@ function getDecadeSummaries(charges) {
                 batter: charge.Batter_charger || "Unknown charger",
                 pitcher: charge.Pitcher || "Unknown pitcher",
                 year: charge.year,
-                rating
+                rating,
+                batterTeam: charge.B_C_team || "Unknown team",
+                pitcherTeam: charge.P_team || "Unknown team"
             };
         }
 
@@ -71,7 +73,7 @@ function getDecadeSummaries(charges) {
             caption: incident
                 ? [
                     `In the ${summary.decade}s, ${teamDetail}.`,
-                    `The highest-rated clash was ${incident.batter} vs. ${incident.pitcher} in ${incident.year}.`
+                    `The highest-rated clash was ${incident.batter} (${incident.batterTeam}) vs. ${incident.pitcher} (${incident.pitcherTeam}) in ${incident.year}.`
                 ]
                 : [`No incidents were recorded in the ${summary.decade}s.`, ""]
         };
