@@ -63,7 +63,7 @@ function getDecadeSummaries(charges) {
             ? `${leadingTeams.slice(0, -1).join(", ")} and ${leadingTeams.at(-1)}`
             : leadingTeams[0];
         const teamDetail = teamPhrase
-            ? `the ${teamPhrase} charged the mound ${mostFrequentCount} times`
+            ? `the ${teamPhrase} charged the mound ${mostFrequentCount} ${mostFrequentCount > 1 ? "times" : "time"}`
             : "no charging team was recorded";
         const incident = summary.highestRatedIncident;
 
