@@ -9,7 +9,7 @@
     {
       "type": "Feature",
       "properties": { "team": "Yankees", "city": "New York, NY", "color": "#003087" },
-      "geometry": { "type": "Point", "coordinates": [-74.006, 40.7128] }
+      "geometry": { "type": "Point", "coordinates": [-74.3, 40.7128] }
     },
     {
       "type": "Feature",
@@ -19,7 +19,7 @@
     {
       "type": "Feature",
       "properties": { "team": "Mets", "city": "New York, NY", "color": "#002D72" },
-      "geometry": { "type": "Point", "coordinates": [-74.006, 40.7128] }
+      "geometry": { "type": "Point", "coordinates": [-73.7, 40.7128] }
     },
     {
       "type": "Feature",
@@ -79,7 +79,7 @@
     {
       "type": "Feature",
       "properties": { "team": "Cubs", "city": "Chicago, IL", "color": "#0E3386" },
-      "geometry": { "type": "Point", "coordinates": [-87.6298, 41.8781] }
+      "geometry": { "type": "Point", "coordinates": [-87.2, 41.8781] }
     },
     {
       "type": "Feature",
@@ -94,7 +94,7 @@
     {
       "type": "Feature",
       "properties": { "team": "White Sox", "city": "Chicago, IL", "color": "#27251F" },
-      "geometry": { "type": "Point", "coordinates": [-87.6298, 41.8781] }
+      "geometry": { "type": "Point", "coordinates": [-87.9, 41.8781] }
     },
     {
       "type": "Feature",
