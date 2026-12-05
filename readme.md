@@ -2,6 +2,8 @@
 
 An interactive poster exploring Major League Baseball mound-charging incidents from 1950 to 2025. The chart summarizes brawls by decade. Hover over a team on the map to explore its rivalries and incident details.
 
+[Online Version](https://schicho.github.io/baseball)
+
 ## Run locally
 
 From this directory, start a local web server, then open its address in your browser:
