@@ -62,6 +62,18 @@ body {
     fill: var(--poster-background-color);
 }
 
+.title-text {
+    fill: var(--poster-white-color);
+    font-size: 54px;
+    font-weight: bold;
+}
+
+.subtitle-text {
+    fill: var(--poster-white-color);
+    font-size: 19.7px;
+    font-weight: normal;
+}
+
 .usa-map .usa-state-borders {
     fill: none;
     stroke: var(--poster-white-color);
