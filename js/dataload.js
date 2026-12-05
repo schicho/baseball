@@ -2,8 +2,95 @@ import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 
 const DATAPATH = "data/chargingthemound.csv";
 
+function getYear(date) {
+    const year = date instanceof Date
+        ? date.getFullYear()
+        : Number(String(date).match(/(\d{4})$/)?.[1]);
+
+    if (!Number.isFinite(year)) {
+        throw new Error(`Invalid charge date: ${date}`);
+    }
+
+    return year;
+}
+
 function loadData() {
-    return d3.dsv(";", DATAPATH, d3.autoType);
+    return d3.dsv(";", DATAPATH, d3.autoType).then((charges) => charges.map((charge) => {
+        const year = getYear(charge.Date);
+        return { ...charge, year, decade: Math.floor(year / 10) * 10 };
+    }));
+}
+
+function getDecadeSummaries(charges) {
+    const summaries = new Map();
+
+    for (const charge of charges) {
+        const summary = summaries.get(charge.decade) ?? {
+            decade: charge.decade,
+            count: 0,
+            teamCounts: new Map(),
+            highestRatedIncident: null
+        };
+        const team = charge.B_C_team;
+
+        summary.count += 1;
+        if (team) {
+            summary.teamCounts.set(team, (summary.teamCounts.get(team) ?? 0) + 1);
+        }
+
+        const rating = (charge.A ?? 0) + (charge.B ?? 0);
+        if (!summary.highestRatedIncident || rating > summary.highestRatedIncident.rating) {
+            summary.highestRatedIncident = {
+                batter: charge.Batter_charger || "Unknown charger",
+                pitcher: charge.Pitcher || "Unknown pitcher",
+                year: charge.year,
+                rating
+            };
+        }
+
+        summaries.set(charge.decade, summary);
+    }
+
+    const formattedSummaries = Array.from(summaries.values(), (summary) => {
+        const mostFrequentCount = Math.max(0, ...summary.teamCounts.values());
+        const leadingTeams = Array.from(summary.teamCounts)
+            .filter(([, count]) => count === mostFrequentCount)
+            .map(([team]) => team)
+            .sort();
+        const teamPhrase = leadingTeams.length > 1
+            ? `${leadingTeams.slice(0, -1).join(", ")} and ${leadingTeams.at(-1)}`
+            : leadingTeams[0];
+        const teamDetail = teamPhrase
+            ? `the ${teamPhrase} charged the mound ${mostFrequentCount} times`
+            : "no charging team was recorded";
+        const incident = summary.highestRatedIncident;
+
+        return {
+            decade: summary.decade,
+            count: summary.count,
+            caption: incident
+                ? [
+                    `In the ${summary.decade}s, ${teamDetail}.`,
+                    `The highest-rated clash was ${incident.batter} vs. ${incident.pitcher} in ${incident.year}.`
+                ]
+                : [`No incidents were recorded in the ${summary.decade}s.`, ""]
+        };
+    }).sort((a, b) => a.decade - b.decade);
+
+    if (formattedSummaries.length === 0) {
+        return [];
+    }
+
+    const byDecade = new Map(formattedSummaries.map((summary) => [summary.decade, summary]));
+    const completeSummaries = [];
+    for (let decade = formattedSummaries[0].decade; decade <= formattedSummaries.at(-1).decade; decade += 10) {
+        completeSummaries.push(byDecade.get(decade) ?? {
+            decade,
+            count: 0,
+            caption: [`No incidents were recorded in the ${decade}s.`, ""]
+        });
+    }
+    return completeSummaries;
 }
 
 function getTeamMoundCharges(team, charges) {
@@ -48,4 +135,4 @@ function getTeamMoundCharges(team, charges) {
     }));
 }
 
-export { getTeamMoundCharges, loadData };
+export { getDecadeSummaries, getTeamMoundCharges, loadData };

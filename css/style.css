@@ -114,6 +114,15 @@ body {
     font-size: 14px;
 }
 
+.decade-insight {
+    fill: var(--poster-white-color);
+    font-size: 16px;
+}
+
+.decade-bar {
+    cursor: pointer;
+}
+
 .decade-axis {
     stroke: var(--poster-white-color);
     stroke-width: 0.6px;
