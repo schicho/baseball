@@ -73,7 +73,7 @@ function getDecadeSummaries(charges) {
             caption: incident
                 ? [
                     `In the ${summary.decade}s, ${teamDetail}.`,
-                    `The highest-rated clash was ${incident.batter} (${incident.batterTeam}) vs. ${incident.pitcher} (${incident.pitcherTeam}) in ${incident.year}.`
+                    `The highest-rated brawl was ${incident.batter} (${incident.batterTeam}) vs. ${incident.pitcher} (${incident.pitcherTeam}) in ${incident.year}.`
                 ]
                 : [`No incidents were recorded in the ${summary.decade}s.`, ""]
         };
