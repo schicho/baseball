@@ -25,6 +25,13 @@ export class Title {
             .attr("text-anchor", "left")
             .text("Charging the Mound");
 
+        titleG.append("image")
+            .attr("class", "mlb-logo")
+            .attr("href", "./data/mlb.svg")
+            .attr("x", TextOffset + 585) // magic numbers which work with that svg
+            .attr("y", -40)
+            .attr("height", 75);
+
         titleG.append("text")
             .attr("class", "subtitle-text")
             .attr("x", TextOffset)
