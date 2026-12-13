@@ -9,11 +9,12 @@ const DOT_SIZE = 6;
 
 export class USAMap {
 
-    constructor(margins) {
+    constructor(margins, top) {
         this.width = margins.width;
         this.height = margins.height;
         this.marginRight = margins.right;
         this.marginLeft = margins.left;
+        this.top = top;
     }
 
     async render(svg) {
@@ -22,7 +23,7 @@ export class USAMap {
 
         const mapG = svg.append("g")
             .attr("class", "usa-map")
-            .attr("transform", `translate(${this.marginLeft}, ${this.height - MAP_HEIGHT})`);
+            .attr("transform", `translate(${this.marginLeft}, ${this.top})`);
 
         const lineg = mapG.append("g").attr("class", "map-lines");
 

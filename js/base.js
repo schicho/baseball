@@ -31,11 +31,12 @@ const title = new Title(MARGINS);
 await title.render(svg);
 
 
-const chartTop = 550;
+const mapTop = 500;
+const usaMap = new USAMap(MARGINS, mapTop);
+await usaMap.render(svg);
+
+const chartTop = 1050;
 const decadeBarChart = new DecadeBarChart(MARGINS, chartTop);
 await decadeBarChart.render(svg);
-
-const usaMap = new USAMap(MARGINS);
-await usaMap.render(svg);
 
 document.querySelector("#container").append(svg.node());
