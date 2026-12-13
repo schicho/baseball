@@ -5,6 +5,8 @@ import { getTeamMoundCharges, loadData } from "./dataload.js";
 const USA_TOPOJSON_URL = "./data/usatopo_no_alaska_hawaii.json";
 const HOMECITIES_URL = "./data/homecities.json";
 
+const DOT_SIZE = 6;
+
 export class USAMap {
 
     constructor(margins) {
@@ -74,8 +76,6 @@ async function drawTeamDots(mapGroup, projection, charges) {
     const dotg = mapGroup.append("g")
         .attr("class", "team-dots");
 
-    const dotSize = 5;
-
     const dotsg = dotg.selectAll("g")
         .data(homeCities.features)
         .join("g")
@@ -88,7 +88,7 @@ async function drawTeamDots(mapGroup, projection, charges) {
         })
         .on("mouseout", function (event, team) {
             d3.select(this).select(".hover-group").attr("visibility", "hidden");
-            d3.selectAll(".team-dot").attr("r", dotSize); // reset radius
+            d3.selectAll(".team-dot").attr("r", DOT_SIZE); // reset radius
             arcsLayer.selectAll("*").remove();
             teamInfoLayer.selectAll("*").remove();
         });
@@ -104,7 +104,7 @@ async function drawTeamDots(mapGroup, projection, charges) {
             const position = projection(team.geometry.coordinates);
             return position ? position[1] : null;
         })
-        .attr("r", dotSize)
+        .attr("r", DOT_SIZE)
         .attr("fill", (team) => team.properties.color)
 }
 
