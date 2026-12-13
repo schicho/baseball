@@ -123,9 +123,9 @@ export class USAMap {
         const teamName = team.properties.team;
         const interactions = this.teamMoundData.get(teamName).interactions
             .filter((interaction) => this.teamPositions.get(interaction.team));
-        const widthScale = d3.scaleLinear()
+        const widthScale = d3.scaleQuantize()
             .domain([1, Math.max(2, d3.max(interactions, (interaction) => interaction.count) ?? 1)])
-            .range([1.5, 5]);
+            .range([1.5, 3, 5.5]);
 
         this.arcsLayer.selectAll("path")
             .data(interactions, (interaction) => interaction.team)
