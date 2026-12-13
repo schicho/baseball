@@ -5,7 +5,8 @@ import { getTeamMoundChargeSummary, getTeamMoundCharges, loadData } from "./data
 const USA_TOPOJSON_URL = "./data/usatopo_no_alaska_hawaii.json";
 const HOMECITIES_URL = "./data/homecities.json";
 
-const DOT_SIZE = 6;
+const MIN_DOT_RADIUS = 3;
+const MAX_DOT_RADIUS = 10;
 
 export class USAMap {
 
@@ -76,6 +77,15 @@ export class USAMap {
     }
 
     drawTeamDots(mapGroup, projection, teams) {
+
+        const maxCharges = d3.max(teams, (team) =>
+            this.teamMoundData.get(team.properties.team).summary.totalCharges
+        ) ?? 0;
+
+        this.dotRadiusScale = d3.scaleSqrt()
+            .domain([0, Math.max(1, maxCharges)])
+            .range([MIN_DOT_RADIUS, MAX_DOT_RADIUS]);
+
         this.arcsLayer = mapGroup.append("g")
             .attr("id", "charge-arcs-layer")
             .attr("class", "charge-arcs-layer");
@@ -99,7 +109,6 @@ export class USAMap {
             })
             .on("mouseout", (event) => {
                 d3.select(event.currentTarget).select(".hover-group").attr("visibility", "hidden");
-                d3.selectAll(".team-dot").attr("r", DOT_SIZE);
                 this.arcsLayer.selectAll("*").remove();
                 this.teamInfoLayer.selectAll("*").remove();
             });
@@ -115,7 +124,9 @@ export class USAMap {
                 const position = projection(team.geometry.coordinates);
                 return position ? position[1] : null;
             })
-            .attr("r", DOT_SIZE)
+            .attr("r", (team) =>
+                this.dotRadiusScale(this.teamMoundData.get(team.properties.team).summary.totalCharges)
+            )
             .attr("fill", (team) => team.properties.color);
     }
 
@@ -151,9 +162,6 @@ export class USAMap {
             .attr("y", 0)
             .attr("class", "team-info team-info-title")
             .text(teamName);
-
-        d3.select(`#team-dot-${biggestRival.team.replace(/\s+/g, "-")}`).attr("r", 10);
-        d3.select(`#team-dot-${roughestBrawl.team.replace(/\s+/g, "-")}`).attr("r", 10);
 
         const offsetX = 120;
 
