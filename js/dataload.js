@@ -137,4 +137,18 @@ function getTeamMoundCharges(team, charges) {
     }));
 }
 
-export { getDecadeSummaries, getTeamMoundCharges, loadData };
+function getTeamMoundChargeSummary(interactions) {
+    const totalCharges = interactions.reduce((sum, interaction) => sum + interaction.count, 0);
+    const biggestRival = interactions.reduce(
+        (max, interaction) => interaction.count > max.count ? interaction : max,
+        { count: 0 }
+    );
+    const roughestBrawl = interactions.reduce(
+        (max, interaction) => interaction.maxIntensity.intensity > max.maxIntensity.intensity ? interaction : max,
+        { maxIntensity: { intensity: 0 } }
+    );
+
+    return { totalCharges, biggestRival, roughestBrawl };
+}
+
+export { getDecadeSummaries, getTeamMoundCharges, getTeamMoundChargeSummary, loadData };
