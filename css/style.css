@@ -112,7 +112,7 @@ body {
 .usa-map .map-legend {
     color: var(--poster-white-color);
     fill: var(--poster-white-color);
-    font-size: 10px;
+    font-size: 9px;
     pointer-events: none;
 }
 

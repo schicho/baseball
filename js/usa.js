@@ -156,7 +156,7 @@ export class USAMap {
         const legendG = mapGroup.append("g")
             .attr("class", "map-legend")
             .attr("id", "map-legend")
-            .attr("transform", `translate(${this.width - this.marginRight - 150}, 340)`);
+            .attr("transform", `translate(${this.width - this.marginRight - 140}, 340)`);
 
         [
             { y: -10, width: 1.5, label: "Fewer charges" },
@@ -195,6 +195,25 @@ export class USAMap {
                 .attr("x", x1)
                 .attr("y", 65)
                 .text(intensity);
+        });
+
+        const maxCharges = this.dotRadiusScale.domain()[1];
+        [
+            { x: 15, radius: this.dotRadiusScale(0), label: "Number of Involvments" },
+            { x: 50, radius: this.dotRadiusScale(maxCharges / 2.5), label: "" },
+            { x: 90, radius: this.dotRadiusScale(maxCharges / 0.9), label: "" }
+        ].forEach(({ x, radius, label }) => {
+            legendG.append("circle")
+                .attr("cx", x)
+                .attr("cy", 105)
+                .attr("r", radius)
+                .attr("stroke", "currentColor")
+                .attr("stroke-width", 0.8);
+
+            legendG.append("text")
+                .attr("x", x - 15)
+                .attr("y", 85)
+                .text(label);
         });
     }
 
