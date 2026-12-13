@@ -74,6 +74,7 @@ export class USAMap {
         }));
 
         this.drawTeamDots(mapG, projection, homeCities.features);
+        this.drawMapLegend(mapG);
     }
 
     drawTeamDots(mapGroup, projection, teams) {
@@ -134,7 +135,8 @@ export class USAMap {
         const teamName = team.properties.team;
         const interactions = this.teamMoundData.get(teamName).interactions
             .filter((interaction) => this.teamPositions.get(interaction.team));
-        const widthScale = d3.scaleQuantize()
+
+        this.arcWidthScale = d3.scaleQuantize()
             .domain([1, Math.max(2, d3.max(interactions, (interaction) => interaction.count) ?? 1)])
             .range([1.5, 3, 5.5]);
 
@@ -146,8 +148,54 @@ export class USAMap {
                 this.teamPositions.get(teamName),
                 this.teamPositions.get(interaction.team)
             ))
-            .attr("stroke-width", (interaction) => widthScale(interaction.count))
+            .attr("stroke-width", (interaction) => this.arcWidthScale(interaction.count))
             .attr("stroke", (interaction) => chargeIntensityToColor(interaction.intensity));
+    }
+
+    drawMapLegend(mapGroup) {
+        const legendG = mapGroup.append("g")
+            .attr("class", "map-legend")
+            .attr("id", "map-legend")
+            .attr("transform", `translate(${this.width - this.marginRight - 150}, 340)`);
+
+        [
+            { y: -10, width: 1.5, label: "Fewer charges" },
+            { y: -1, width: 3, label: "" },
+            { y: 10, width: 5.5, label: "More charges" }
+        ].forEach(({ y: lineY, width, label }) => {
+            legendG.append("line")
+                .attr("x1", 0)
+                .attr("x2", 30)
+                .attr("y1", lineY)
+                .attr("y2", lineY)
+                .attr("stroke", "currentColor")
+                .attr("stroke-width", width);
+
+            legendG.append("text")
+                .attr("x", 40)
+                .attr("y", lineY + 4)
+                .text(label);
+        });
+
+        legendG.append("text")
+            .attr("y", 40)
+            .text("Average brawl intensity");
+
+        [0, 5, 10].forEach((intensity, index) => {
+            const x1 = index * 40;
+            legendG.append("line")
+                .attr("x1", x1)
+                .attr("x2", x1 + 30)
+                .attr("y1", 50)
+                .attr("y2", 50)
+                .attr("stroke", chargeIntensityToColor(intensity))
+                .attr("stroke-width", 4);
+
+            legendG.append("text")
+                .attr("x", x1)
+                .attr("y", 65)
+                .text(intensity);
+        });
     }
 
     drawTeamInfo(team) {

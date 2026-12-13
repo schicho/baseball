@@ -109,6 +109,13 @@ body {
     font-weight: bold;
 }
 
+.usa-map .map-legend {
+    color: var(--poster-white-color);
+    fill: var(--poster-white-color);
+    font-size: 10px;
+    pointer-events: none;
+}
+
 .decade-chart-title,
 .decade-count,
 .decade-label {
