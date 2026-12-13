@@ -31,7 +31,7 @@ const title = new Title(MARGINS);
 await title.render(svg);
 
 
-const mapTop = 500;
+const mapTop = 480;
 const usaMap = new USAMap(MARGINS, mapTop);
 await usaMap.render(svg);
 
