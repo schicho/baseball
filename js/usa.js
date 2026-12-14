@@ -161,7 +161,7 @@ export class USAMap {
             .attr("id", "map-legend")
             .attr("transform", `translate(${this.width - this.marginRight - 140}, 340)`);
 
-        const TEXT_OFFSET = 40;
+        const TEXT_RIGHT_OFFSET = 95;
 
         const lineWidthG = legendG.append("g")
             .attr("class", "legend-line-width")
@@ -181,8 +181,9 @@ export class USAMap {
                 .attr("stroke-width", width);
 
             lineWidthG.append("text")
-                .attr("x", TEXT_OFFSET)
+                .attr("x", TEXT_RIGHT_OFFSET)
                 .attr("y", lineY + 3)
+                .attr("text-anchor", "end")
                 .text(label);
         });
 
@@ -192,13 +193,15 @@ export class USAMap {
 
         colorScaleG.append("text")
             .attr("y", 0)
-            .text("Average brawl intensity");
+            .attr("x", TEXT_RIGHT_OFFSET)
+            .attr("text-anchor", "end")
+            .text("Average Brawl Intensity");
 
-        [0, 5, 10].forEach((intensity, index) => {
+        [0, 2.5, 5, 7.5, 10].forEach((intensity, index) => {
             const x1 = index * 40;
             colorScaleG.append("line")
-                .attr("x1", x1)
-                .attr("x2", x1 + 30)
+                .attr("x1", x1 / 2)
+                .attr("x2", x1 / 2 + 15)
                 .attr("y1", 10)
                 .attr("y2", 10)
                 .attr("stroke", chargeIntensityToColor(intensity))
@@ -211,13 +214,15 @@ export class USAMap {
 
         dotSizeG.append("text")
             .attr("y", 0)
-            .text("Number of Involvments");
+            .attr("x", TEXT_RIGHT_OFFSET)
+            .attr("text-anchor", "end")
+            .text("Number of Involvements");
 
         const maxCharges = this.dotRadiusScale.domain()[1];
         [
-            { x: 15, radius: this.dotRadiusScale(0), label: "Fewer Involvments" },
-            { x: 55, radius: this.dotRadiusScale(maxCharges / 2.5), label: "Moderate Involvments" },
-            { x: 95, radius: this.dotRadiusScale(maxCharges / 0.9), label: "More Involvments" }
+            { x: 15, radius: this.dotRadiusScale(0), label: "Fewer Involvements" },
+            { x: 45, radius: this.dotRadiusScale(maxCharges / 2.5), label: "Moderate Involvements" },
+            { x: 80, radius: this.dotRadiusScale(maxCharges / 0.9), label: "More Involvements" }
         ].forEach(({ x, radius, label }) => {
             dotSizeG.append("circle")
                 .attr("cx", x)
