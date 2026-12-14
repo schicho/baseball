@@ -35,7 +35,7 @@ const mapTop = 480;
 const usaMap = new USAMap(MARGINS, mapTop);
 await usaMap.render(svg);
 
-const chartTop = 1050;
+const chartTop = 1030;
 const decadeBarChart = new DecadeBarChart(MARGINS, chartTop);
 await decadeBarChart.render(svg);
 
