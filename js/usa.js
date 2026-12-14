@@ -23,6 +23,9 @@ export class USAMap {
         const MAP_WIDTH = this.width - this.marginLeft - this.marginRight;
         const MAP_HEIGHT = 500;
 
+        this.MAP_WIDTH = MAP_WIDTH;
+        this.MAP_HEIGHT = MAP_HEIGHT;
+
         const mapG = svg.append("g")
             .attr("class", "usa-map")
             .attr("transform", `translate(${this.marginLeft}, ${this.top})`);
@@ -158,12 +161,18 @@ export class USAMap {
             .attr("id", "map-legend")
             .attr("transform", `translate(${this.width - this.marginRight - 140}, 340)`);
 
+        const TEXT_OFFSET = 40;
+
+        const lineWidthG = legendG.append("g")
+            .attr("class", "legend-line-width")
+            .attr("transform", "translate(0, 0)");
+
         [
-            { y: -10, width: 1.5, label: "Fewer charges" },
-            { y: -1, width: 3, label: "" },
-            { y: 10, width: 5.5, label: "More charges" }
+            { y: 0, width: 1.5, label: "Fewer charges" },
+            { y: 9, width: 3, label: "" },
+            { y: 20, width: 5.5, label: "More charges" }
         ].forEach(({ y: lineY, width, label }) => {
-            legendG.append("line")
+            lineWidthG.append("line")
                 .attr("x1", 0)
                 .attr("x2", 30)
                 .attr("y1", lineY)
@@ -171,49 +180,51 @@ export class USAMap {
                 .attr("stroke", "currentColor")
                 .attr("stroke-width", width);
 
-            legendG.append("text")
-                .attr("x", 40)
-                .attr("y", lineY + 4)
+            lineWidthG.append("text")
+                .attr("x", TEXT_OFFSET)
+                .attr("y", lineY + 3)
                 .text(label);
         });
 
-        legendG.append("text")
-            .attr("y", 40)
+        const colorScaleG = legendG.append("g")
+            .attr("class", "legend-color-scale")
+            .attr("transform", "translate(0, 45)");
+
+        colorScaleG.append("text")
+            .attr("y", 0)
             .text("Average brawl intensity");
 
         [0, 5, 10].forEach((intensity, index) => {
             const x1 = index * 40;
-            legendG.append("line")
+            colorScaleG.append("line")
                 .attr("x1", x1)
                 .attr("x2", x1 + 30)
-                .attr("y1", 50)
-                .attr("y2", 50)
+                .attr("y1", 10)
+                .attr("y2", 10)
                 .attr("stroke", chargeIntensityToColor(intensity))
                 .attr("stroke-width", 4);
-
-            legendG.append("text")
-                .attr("x", x1)
-                .attr("y", 65)
-                .text(intensity);
         });
+
+        const dotSizeG = legendG.append("g")
+            .attr("class", "legend-dot-size")
+            .attr("transform", "translate(0, 75)");
+
+        dotSizeG.append("text")
+            .attr("y", 0)
+            .text("Number of Involvments");
 
         const maxCharges = this.dotRadiusScale.domain()[1];
         [
-            { x: 15, radius: this.dotRadiusScale(0), label: "Number of Involvments" },
-            { x: 50, radius: this.dotRadiusScale(maxCharges / 2.5), label: "" },
-            { x: 90, radius: this.dotRadiusScale(maxCharges / 0.9), label: "" }
+            { x: 15, radius: this.dotRadiusScale(0), label: "Fewer Involvments" },
+            { x: 55, radius: this.dotRadiusScale(maxCharges / 2.5), label: "Moderate Involvments" },
+            { x: 95, radius: this.dotRadiusScale(maxCharges / 0.9), label: "More Involvments" }
         ].forEach(({ x, radius, label }) => {
-            legendG.append("circle")
+            dotSizeG.append("circle")
                 .attr("cx", x)
-                .attr("cy", 105)
+                .attr("cy", 15)
                 .attr("r", radius)
                 .attr("stroke", "currentColor")
                 .attr("stroke-width", 0.8);
-
-            legendG.append("text")
-                .attr("x", x - 15)
-                .attr("y", 85)
-                .text(label);
         });
     }
 
