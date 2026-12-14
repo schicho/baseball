@@ -74,6 +74,53 @@ body {
     font-weight: normal;
 }
 
+.stats-section-title,
+.stats-card-title,
+.stats-card-number,
+.stats-card-detail,
+.stats-card-value {
+    fill: var(--poster-white-color);
+}
+
+.stats-section-title {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.stats-card-title {
+    fill: var(--poster-white-color);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.stats-card-number {
+    fill: var(--poster-white-color);
+    font-size: 42px;
+    font-weight: bold;
+}
+
+.stats-card-number-intense {
+    fill: #800026;
+}
+
+.stats-card-entry {
+    font-family: 'FreeSans', sans-serif;
+    font-size: 14px;
+}
+
+.stats-card-value {
+    font-weight: bold;
+}
+
+.stats-card-value {
+    font-size: 18px;
+}
+
+.stats-card-detail {
+    font-size: 14px;
+}
+
 .usa-map .usa-state-borders {
     fill: none;
     stroke: var(--poster-white-color);

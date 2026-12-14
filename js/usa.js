@@ -1,6 +1,6 @@
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 import { feature } from "https://cdn.jsdelivr.net/npm/topojson-client@3/+esm";
-import { getTeamMoundChargeSummary, getTeamMoundCharges, loadData } from "./dataload.js";
+import { getTeamMoundChargeSummary, getTeamMoundCharges } from "./dataload.js";
 
 const USA_TOPOJSON_URL = "./data/usatopo_no_alaska_hawaii.json";
 const HOMECITIES_URL = "./data/homecities.json";
@@ -19,7 +19,7 @@ export class USAMap {
         this.teamMoundData = new Map();
     }
 
-    async render(svg) {
+    async render(svg, charges) {
         const MAP_WIDTH = this.width - this.marginLeft - this.marginRight;
         const MAP_HEIGHT = 500;
 
@@ -32,10 +32,9 @@ export class USAMap {
 
         const lineg = mapG.append("g").attr("class", "map-lines");
 
-        const [response, homeCitiesResponse, charges] = await Promise.all([
+        const [response, homeCitiesResponse] = await Promise.all([
             fetch(USA_TOPOJSON_URL),
-            fetch(HOMECITIES_URL),
-            loadData()
+            fetch(HOMECITIES_URL)
         ]);
 
         if (!response.ok) {

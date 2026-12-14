@@ -1,5 +1,5 @@
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
-import { getDecadeSummaries, loadData } from "./dataload.js";
+import { getDecadeSummaries } from "./dataload.js";
 
 export class DecadeBarChart {
     constructor(margins, chartTop) {
@@ -9,8 +9,7 @@ export class DecadeBarChart {
         this.chartTop = chartTop;
     }
 
-    async render(svg) {
-        const charges = await loadData();
+    render(svg, charges) {
         const decades = getDecadeSummaries(charges);
         const maxCount = d3.max(decades, ({ count }) => count) ?? 1;
 

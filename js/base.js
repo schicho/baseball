@@ -2,6 +2,8 @@ import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 import { USAMap } from "./usa.js";
 import { DecadeBarChart } from "./decade-chart.js";
 import { Title } from "./title.js";
+import { PosterStats } from "./poster-stats.js";
+import { loadData } from "./dataload.js";
 
 // A0 portrait dimensions in millimetres. The viewBox remains scalable in a
 // browser while the physical attributes preserve the intended print size.
@@ -30,13 +32,18 @@ svg.append("rect")
 const title = new Title(MARGINS);
 await title.render(svg);
 
+const charges = await loadData();
 
-const mapTop = 480;
+const mapTop = 170;
 const usaMap = new USAMap(MARGINS, mapTop);
-await usaMap.render(svg);
+await usaMap.render(svg, charges);
 
-const chartTop = 1030;
+const statsTop = 690;
+const posterStats = new PosterStats(MARGINS, statsTop);
+posterStats.render(svg, charges);
+
+const chartTop = 1050;
 const decadeBarChart = new DecadeBarChart(MARGINS, chartTop);
-await decadeBarChart.render(svg);
+decadeBarChart.render(svg, charges);
 
 document.querySelector("#container").append(svg.node());
