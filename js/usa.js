@@ -85,9 +85,26 @@ export class USAMap {
             this.teamMoundData.get(team.properties.team).summary.totalCharges
         ) ?? 0;
 
+        const getTeamSlug = (team) => team.properties.team.replace(/\s+/g, "-");
+        const getDotPosition = (team) => projection(team.geometry.coordinates);
+        const getDotRadius = (team) =>
+            this.dotRadiusScale(this.teamMoundData.get(team.properties.team).summary.totalCharges);
+
         this.dotRadiusScale = d3.scaleSqrt()
             .domain([0, Math.max(1, maxCharges)])
             .range([MIN_DOT_RADIUS, MAX_DOT_RADIUS]);
+
+        const logoClips = mapGroup.append("defs")
+            .selectAll("clipPath")
+            .data(teams)
+            .join("clipPath")
+            .attr("id", (team) => `team-logo-clip-${getTeamSlug(team)}`)
+            .attr("clipPathUnits", "userSpaceOnUse");
+
+        logoClips.append("circle")
+            .attr("cx", (team) => getDotPosition(team)?.[0] ?? 0)
+            .attr("cy", (team) => getDotPosition(team)?.[1] ?? 0)
+            .attr("r", getDotRadius);
 
         this.arcsLayer = mapGroup.append("g")
             .attr("id", "charge-arcs-layer")
@@ -104,7 +121,7 @@ export class USAMap {
             .data(teams)
             .join("g")
             .attr("class", "team-dot-group")
-            .attr("id", (team) => `team-dot-group-${team.properties.team.replace(/\s+/g, "-")}`)
+            .attr("id", (team) => `team-dot-group-${getTeamSlug(team)}`)
             .on("mouseover", (event, team) => {
                 d3.select(event.currentTarget).select(".hover-group").attr("visibility", "visible");
                 this.drawChargeArcs(team);
@@ -117,20 +134,44 @@ export class USAMap {
             });
 
         dotsg.append("circle")
-            .attr("id", (team) => `team-dot-${team.properties.team.replace(/\s+/g, "-")}`)
+            .attr("class", "team-dot-background")
+            .attr("cx", (team) => getDotPosition(team)?.[0] ?? 0)
+            .attr("cy", (team) => getDotPosition(team)?.[1] ?? 0)
+            .attr("r", getDotRadius);
+
+        dotsg.append("image")
+            .attr("id", (team) => `team-logo-${getTeamSlug(team)}`)
+            .attr("class", "team-logo")
+            .attr("href", (team) => team.properties.logo)
+            .attr("x", (team) => {
+                const position = getDotPosition(team);
+                return position ? position[0] - getDotRadius(team) : 0;
+            })
+            .attr("y", (team) => {
+                const position = getDotPosition(team);
+                return position ? position[1] - getDotRadius(team) : 0;
+            })
+            .attr("width", (team) => getDotRadius(team) * 2)
+            .attr("height", (team) => getDotRadius(team) * 2)
+            .attr("preserveAspectRatio", "xMidYMid meet")
+            .attr("clip-path", (team) => `url(#team-logo-clip-${getTeamSlug(team)})`)
+            .attr("role", "img")
+            .attr("aria-label", (team) => `${team.properties.team} logo`)
+            .attr("visibility", (team) => getDotPosition(team) ? "visible" : "hidden");
+
+        dotsg.append("circle")
+            .attr("id", (team) => `team-dot-${getTeamSlug(team)}`)
             .attr("class", "team-dot")
             .attr("cx", (team) => {
-                const position = projection(team.geometry.coordinates);
+                const position = getDotPosition(team);
                 return position ? position[0] : null;
             })
             .attr("cy", (team) => {
-                const position = projection(team.geometry.coordinates);
+                const position = getDotPosition(team);
                 return position ? position[1] : null;
             })
-            .attr("r", (team) =>
-                this.dotRadiusScale(this.teamMoundData.get(team.properties.team).summary.totalCharges)
-            )
-            .attr("fill", (team) => team.properties.color);
+            .attr("r", getDotRadius)
+            .attr("fill", "none");
     }
 
     drawChargeArcs(team) {

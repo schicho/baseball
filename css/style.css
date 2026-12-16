@@ -132,7 +132,13 @@ body {
     cursor: pointer;
 }
 
+.usa-map .team-dot-background {
+    fill: #fff;
+    pointer-events: none;
+}
+
 .usa-map .team-dot {
+    fill: none;
     stroke: var(--poster-white-color);
     stroke-width: 0.8px;
 }
