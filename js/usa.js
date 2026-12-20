@@ -75,28 +75,39 @@ export class USAMap {
             }];
         }));
 
+        this.drawInteractionInstructions(mapG);
         this.drawTeamDots(mapG, projection, homeCities.features);
         this.drawMapLegend(mapG);
-        this.drawInteractionInstructions(mapG);
     }
 
     drawInteractionInstructions(mapGroup) {
         const descriptionG = mapGroup.append("g")
             .attr("class", "interaction-description")
-            .attr("transform", `translate(${155}, ${35}) rotate(9)`);
-            
+            .attr("transform", `translate(${200}, ${135}) rotate(7)`);
 
         descriptionG.append("text")
             .attr("class", "map-interaction-instructions")
             .attr("x", 0)
-            .attr("y", 20)
-            .text("Hover over a team to see its ");
+            .attr("y", 0)
+            .text("Hover over a");
 
         descriptionG.append("text")
             .attr("class", "map-interaction-instructions")
             .attr("x", 0)
-            .attr("y", 35)
-            .text("interactions with other teams.");
+            .attr("y", 15)
+            .text("team to see its");
+
+        descriptionG.append("text")
+            .attr("class", "map-interaction-instructions")
+            .attr("x", 0)
+            .attr("y", 30)
+            .text("interactions with");
+
+        descriptionG.append("text")
+            .attr("class", "map-interaction-instructions")
+            .attr("x", 0)
+            .attr("y", 45)
+            .text("other teams.");
     }
 
     drawTeamDots(mapGroup, projection, teams) {
