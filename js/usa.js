@@ -219,7 +219,7 @@ export class USAMap {
         const legendG = mapGroup.append("g")
             .attr("class", "map-legend")
             .attr("id", "map-legend")
-            .attr("transform", `translate(${this.width - this.marginRight - 140}, 340)`);
+            .attr("transform", `translate(${this.width - this.marginRight - 145}, 340)`);
 
         const TEXT_RIGHT_OFFSET = 95;
 
