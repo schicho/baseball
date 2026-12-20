@@ -103,7 +103,7 @@ export class PosterStats {
         const cards = [
             { title: "TOTAL INCIDENTS", value: stats.total, type: "number", row: 0, column: 0 },
             { title: "MOST OFTEN CHARGING", values: stats.chargingTeams, type: "list", row: 0, column: 1 },
-            { title: "TOP BATTER-CHARGERS", values: stats.chargingPlayers, type: "list", row: 0, column: 2 },
+            { title: "TOP CHARGERS", values: stats.chargingPlayers, type: "list", row: 0, column: 2 },
             { title: "HIGH-INTENSITY CHARGES", value: stats.highIntensity, type: "number", row: 1, column: 0 },
             { title: "MOST OFTEN CHARGED", values: stats.chargedTeams, type: "list", row: 1, column: 1 },
             { title: "PITCHERS CHARGED AT", values: stats.chargedPlayers, type: "list", row: 1, column: 2 },

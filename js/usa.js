@@ -292,7 +292,7 @@ export class USAMap {
             .attr("x", 0)
             .attr("y", 30)
             .attr("class", "team-info")
-            .text("Total Charges");
+            .text("Total Brawls");
 
         teamInfoLayer.append("text")
             .attr("x", offsetX)
