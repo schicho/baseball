@@ -173,7 +173,15 @@ export class PosterStats {
                         .attr("x", 25)
                         .attr("y", 14)
                         .attr("fill", baseFill)
-                        .text(`${name} (${count})`);
+                        .text(name);
+
+                    entry.append("text")
+                        .attr("class", "stats-card-entry")
+                        .attr("x", cardWidth - 40)
+                        .attr("y", 14)
+                        .attr("text-anchor", "end")
+                        .attr("fill", baseFill)
+                        .text(count);
                 });
             });
 
@@ -200,16 +208,16 @@ export class PosterStats {
             .attr("class", "stats-card-detail")
             .attr("x", 10)
             .attr("y", 49)
-            .text("A batter rushes the pitcher’s mound after a confrontation, usually following");
+            .text("A batter rushes the pitcher’s mound after a confrontation, usually following a");
         explanation.append("text")
             .attr("class", "stats-card-detail")
             .attr("x", 10)
             .attr("y", 69)
-            .text("a hit-by-pitch. It often sparks a bench-clearing brawl, which can escalate");
+            .text("hit-by-pitch. It often sparks a bench-clearing brawl, which can escalate into");
         explanation.append("text")
             .attr("class", "stats-card-detail")
             .attr("x", 10)
             .attr("y", 89)
-            .text("into a full-blown fight.");
+            .text("a full-blown fight.");
     }
 }
