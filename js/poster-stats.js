@@ -141,10 +141,7 @@ export class PosterStats {
                     .data(values)
                     .join("g")
                     .attr("class", "stats-card-list-item")
-                    .attr("transform", (_, index) => `translate(10, ${28 + index * 20})`)
-                    .attr("aria-label", ({ name, count }, index) =>
-                        `${name}, ${count} charges, rank ${index + 1}`
-                    );
+                    .attr("transform", (_, index) => `translate(10, ${28 + index * 20})`);
 
                 entries.each(function ({ name, count }, index) {
                     const entry = d3.select(this);

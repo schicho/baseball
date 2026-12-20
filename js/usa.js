@@ -187,7 +187,6 @@ export class USAMap {
             .attr("preserveAspectRatio", "xMidYMid meet")
             .attr("clip-path", (team) => `url(#team-logo-clip-${getTeamSlug(team)})`)
             .attr("role", "img")
-            .attr("aria-label", (team) => `${team.properties.team} logo`)
             .attr("visibility", (team) => getDotPosition(team) ? "visible" : "hidden");
 
         dotsg.append("circle")
