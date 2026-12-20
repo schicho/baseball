@@ -169,6 +169,11 @@ body {
     pointer-events: none;
 }
 
+.usa-map .map-interaction-instructions {
+    font-size: 10px;
+    fill: var(--poster-white-color);
+}
+
 .decade-chart-title,
 .decade-count,
 .decade-label {

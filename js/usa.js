@@ -77,6 +77,26 @@ export class USAMap {
 
         this.drawTeamDots(mapG, projection, homeCities.features);
         this.drawMapLegend(mapG);
+        this.drawInteractionInstructions(mapG);
+    }
+
+    drawInteractionInstructions(mapGroup) {
+        const descriptionG = mapGroup.append("g")
+            .attr("class", "interaction-description")
+            .attr("transform", `translate(${155}, ${35}) rotate(9)`);
+            
+
+        descriptionG.append("text")
+            .attr("class", "map-interaction-instructions")
+            .attr("x", 0)
+            .attr("y", 20)
+            .text("Hover over a team to see its ");
+
+        descriptionG.append("text")
+            .attr("class", "map-interaction-instructions")
+            .attr("x", 0)
+            .attr("y", 35)
+            .text("interactions with other teams.");
     }
 
     drawTeamDots(mapGroup, projection, teams) {
