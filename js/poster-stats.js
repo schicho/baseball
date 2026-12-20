@@ -152,7 +152,7 @@ export class PosterStats {
 
                     const diamond = entry.append("g")
                         .attr("class", "stats-card-base-diamond")
-                        .attr("transform", "translate(0, 5) scale(0.7)")
+                        .attr("transform", "translate(2, 4) scale(0.8)");
 
                     diamond.selectAll(".stats-card-base")
                         .data([
@@ -165,7 +165,7 @@ export class PosterStats {
                             `stats-card-base${loaded ? " stats-card-base-loaded" : ""}`
                         )
                         .attr("transform", ({ x, y }) => `translate(${x}, ${y})`)
-                        .attr("d", "M0,-3.5L3.5,0L0,3.5L-3.5,0Z")
+                        .attr("d", "M0,-4L4,0L0,4L-4,0Z")
                         .attr("fill", ({ loaded }) => loaded ? baseFill : "var(--poster-background-color)");
 
                     entry.append("text")
