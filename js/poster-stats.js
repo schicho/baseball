@@ -93,7 +93,7 @@ export class PosterStats {
         const chartWidth = this.width - this.marginLeft - this.marginRight;
         const colGap = 30;
         const cardWidth = (chartWidth - colGap * 2) / 3;
-        const cardHeight = 88;
+        const cardHeight = 92;
         const rowGap = 8;
 
         const statsG = svg.append("g")
@@ -137,14 +137,44 @@ export class PosterStats {
         cardGroups.filter(({ type }) => type === "list")
             .each(function ({ values }) {
                 const card = d3.select(this);
-                card.selectAll(".stats-card-entry")
+                const entries = card.selectAll(".stats-card-list-item")
                     .data(values)
-                    .join("text")
-                    .attr("class", "stats-card-entry")
-                    .attr("x", 10)
-                    .attr("y", (_, index) => 42 + index * 17)
-                    .attr("fill", (_, index) => d3.interpolateYlOrRd(Math.max(0.35, 0.95 - index * 0.3)))
-                    .text(({ name, count }, index) => `${index + 1}. ${name} (${count})`);
+                    .join("g")
+                    .attr("class", "stats-card-list-item")
+                    .attr("transform", (_, index) => `translate(10, ${28 + index * 20})`)
+                    .attr("aria-label", ({ name, count }, index) =>
+                        `${name}, ${count} charges, rank ${index + 1}`
+                    );
+
+                entries.each(function ({ name, count }, index) {
+                    const entry = d3.select(this);
+                    const baseFill = d3.interpolateYlOrRd(Math.max(0.35, 0.95 - index * 0.3));
+
+                    const diamond = entry.append("g")
+                        .attr("class", "stats-card-base-diamond")
+                        .attr("transform", "translate(0, 5) scale(0.7)")
+
+                    diamond.selectAll(".stats-card-base")
+                        .data([
+                            { x: 16, y: 9, loaded: index >= 0 },
+                            { x: 9, y: 2, loaded: index >= 1 },
+                            { x: 2, y: 9, loaded: index >= 2 }
+                        ])
+                        .join("path")
+                        .attr("class", ({ loaded }) =>
+                            `stats-card-base${loaded ? " stats-card-base-loaded" : ""}`
+                        )
+                        .attr("transform", ({ x, y }) => `translate(${x}, ${y})`)
+                        .attr("d", "M0,-3.5L3.5,0L0,3.5L-3.5,0Z")
+                        .attr("fill", ({ loaded }) => loaded ? baseFill : "var(--poster-background-color)");
+
+                    entry.append("text")
+                        .attr("class", "stats-card-entry")
+                        .attr("x", 25)
+                        .attr("y", 14)
+                        .attr("fill", baseFill)
+                        .text(`${name} (${count})`);
+                });
             });
 
         cardGroups.filter(({ type }) => type === "matchup")

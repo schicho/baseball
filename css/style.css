@@ -109,6 +109,16 @@ body {
     font-size: 14px;
 }
 
+.stats-card-base {
+    stroke: var(--poster-white-color);
+    stroke-width: 1;
+    stroke-linejoin: round;
+}
+
+.stats-card-base-loaded {
+    stroke-width: 0.8;
+}
+
 .stats-card-value {
     font-weight: bold;
 }
