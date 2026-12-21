@@ -2,7 +2,9 @@
 
 An interactive poster exploring Major League Baseball mound-charging incidents from 1950 to 2025.
 
-View the online version at [schicho.github.io/baseball](https://schicho.github.io/baseball).
+Explore the interactive version at [schicho.github.io/baseball](https://schicho.github.io/baseball).
+
+Developed as part of the course "Models and Algorithms for Data Visualization" at the Università di Perugia under Professor Giuseppe Liotta.
 
 ## Run locally
 
