@@ -24,6 +24,11 @@
     --poster-white-color: #eaeaea;
 }
 
+::selection {
+    color: var(--poster-background-color);
+    background: var(--poster-white-color);
+}
+
 html,
 body {
     margin: 0;
