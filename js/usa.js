@@ -213,7 +213,7 @@ export class USAMap {
             .domain([1, Math.max(2, d3.max(interactions, (interaction) => interaction.count) ?? 1)])
             .range([1.5, 3, 5.5]);
 
-        this.arcsLayer.selectAll("path")
+        const arcs = this.arcsLayer.selectAll("path")
             .data(interactions, (interaction) => interaction.team)
             .join("path")
             .attr("class", "charge-arc")
@@ -223,6 +223,18 @@ export class USAMap {
             ))
             .attr("stroke-width", (interaction) => this.arcWidthScale(interaction.count))
             .attr("stroke", (interaction) => chargeIntensityToColor(interaction.intensity));
+
+        arcs.each(function () {
+            // animate the arcs being drawn outward from the source team dot
+            const length = this.getTotalLength();
+            d3.select(this)
+                .attr("stroke-dasharray", `${length} ${length}`)
+                .attr("stroke-dashoffset", length)
+                .transition()
+                .duration(500)
+                .ease(d3.easeCubicOut)
+                .attr("stroke-dashoffset", 0);
+        });
     }
 
     drawMapLegend(mapGroup) {

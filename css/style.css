@@ -165,6 +165,7 @@ body {
 
 .usa-map .charge-arc {
     fill: none;
+    stroke-linecap: round;
 }
 
 .usa-map .team-info-layer {
